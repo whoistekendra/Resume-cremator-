@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #F3F2EF;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-medium: #D8D8D8;
+  --steel: #0A66C2;
+  --steel-hover: #004182;
+  --steel-light: rgba(10, 102, 194, 0.08);
+  --red: #B91C1C;
+  --red-light: rgba(185, 28, 28, 0.07);
+  --amber: #D97706;
+  --amber-light: rgba(217, 119, 6, 0.07);
+  --green: #15803D;
+  --green-light: rgba(21, 128, 61, 0.07);
+  --text-primary: #191919;
+  --text-secondary: #38434F;
+  --text-muted: #737373;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  * {
+    border-color: var(--border-medium);
+  }
+
+  ::selection {
+    background-color: rgba(10, 102, 194, 0.15);
+    color: #191919;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+  .font-mono {
+    font-family: var(--font-geist-mono), monospace;
+  }
+
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .card-elevated {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Focus rings — consistent across all interactive elements */
+  *:focus-visible {
+    outline: 2px solid var(--steel);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion — disable all animations for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F3F2EF;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D8D8D8;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B0B0B0;
+  }
+}
+
+/* ── Bouncing dots ─────────────────────────────────── */
+.bounce-dot {
+  animation: bounceDot 0.85s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes bounceDot {
+  0%, 100% { transform: translateY(0); }
+  45%       { transform: translateY(-10px); }
+}
